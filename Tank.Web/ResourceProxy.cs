@@ -35,7 +35,8 @@ namespace Tank.Web
 
         private readonly HttpClient http;
 
-        private readonly ConcurrentDictionary<string, DateTime> misses = new ConcurrentDictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase);
+        // Case-sensitive like the upstream: a miss for blastOut121.swf must not hide the existing blastout121.swf.
+        private readonly ConcurrentDictionary<string, DateTime> misses = new ConcurrentDictionary<string, DateTime>(StringComparer.Ordinal);
 
         public ResourceProxy(string upstreamUrl, string cacheRoot)
         {
